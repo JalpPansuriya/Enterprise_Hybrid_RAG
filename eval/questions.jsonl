@@ -1,0 +1,59 @@
+{"question": "What are the layers under scale based regulation for NBFCs?", "expected_terms": ["Base Layer", "Middle Layer", "Upper Layer", "Top Layer"]}
+{"question": "Which NBFCs are included in the Base Layer?", "expected_terms": ["below the asset size of", "NBFC-P2P", "NBFC-AA"]}
+{"question": "What is the overseas investment limit for NBFCs?", "expected_terms": ["100 percent of the NOF", "15 percent"]}
+{"question": "What does the RBI document say about bilateral netting contracts?", "expected_terms": ["netting contract", "single legal obligation"]}
+{"question": "What are the income recognition norms for restructured accounts?", "expected_terms": ["accrual basis", "cash basis"]}
+{"question": "What is outsourcing as defined for NBFCs?", "expected_terms": ["third party", "continuing basis"]}
+{"question": "What are some key risks in outsourcing for NBFCs?", "expected_terms": ["Strategic Risk", "Reputation Risk", "Compliance Risk"]}
+{"question": "How should factoring exposure be reckoned on with-recourse basis?", "expected_terms": ["assignor"]}
+{"question": "How should factoring exposure be reckoned on without-recourse basis?", "expected_terms": ["debtor"]}
+{"question": "What should the Board of Directors do under the distressed assets framework?", "expected_terms": ["deteriorating asset quality", "CRILC"]}
+{"question": "What is the main mission of a central bank?", "expected_terms": ["macroeconomic stability", "financial stability"]}
+{"question": "When did the Reserve Bank of India start operations?", "expected_terms": ["1935"]}
+{"question": "What did the Hilton-Young Commission recommend?", "expected_terms": ["central bank", "India"]}
+{"question": "When was the Reserve Bank nationalised?", "expected_terms": ["1949"]}
+{"question": "What does the preamble to the RBI Act say about banknotes and monetary stability?", "expected_terms": ["regulate the issue of Bank notes", "monetary stability"]}
+{"question": "What are the objectives of monetary policy described in the RBI functions reference?", "expected_terms": ["growth", "inflation", "interest rates"]}
+{"question": "How do central banks use interest rates to manage inflation?", "expected_terms": ["raise", "interest rates", "inflation"]}
+{"question": "How did central banks respond to the COVID-19 pandemic?", "expected_terms": ["eased", "policy stance", "regulatory forbearance"]}
+{"question": "What is the role of central banks in payment and settlement systems?", "expected_terms": ["guardian", "public confidence", "payment and settlement systems"]}
+{"question": "Which laws support RBI functions beyond the RBI Act?", "expected_terms": ["Banking Regulation Act", "Foreign Exchange Management Act", "Payment and Settlement Systems Act"]}
+{"question": "What does Section 17 of the RBI Act enable RBI to do?", "expected_terms": ["banking business", "deposits", "Government Securities"]}
+{"question": "Who has general superintendence and direction over RBI affairs?", "expected_terms": ["Central Board", "Governor", "Deputy Governors"]}
+{"question": "What is the Standing Deposit Facility mentioned in RBI banking functions?", "expected_terms": ["Standing Deposit Facility", "deposits"]}
+{"question": "What is the Reserve Bank's role in foreign exchange management?", "expected_terms": ["foreign exchange", "management", "FEMA"]}
+{"question": "How did RBI's foreign exchange role evolve after the reform era?", "expected_terms": ["regulation", "management", "1991"]}
+{"question": "What role did RBI play during the 1991 balance of payments crisis?", "expected_terms": ["balance of payment", "foreign exchange crisis", "reforms"]}
+{"question": "What are Digital Payment Index and UPI references in the RBI functions booklet?", "expected_terms": ["Digital Payment Index", "Unified Payments Interface"]}
+{"question": "What is CBDC in the RBI functions reference?", "expected_terms": ["Central Bank Digital Currency"]}
+{"question": "What is the Reserve Bank Innovation Hub?", "expected_terms": ["Reserve Bank innovation Hub", "innovation", "financial sector"]}
+{"question": "What is Unified Lending Interface expected to facilitate?", "expected_terms": ["frictionless credit", "individuals", "businesses"]}
+{"question": "What is the Financial Stability Board roadmap on climate risk about?", "expected_terms": ["climate-related financial risks", "disclosures", "data"]}
+{"question": "What are the criteria for recognition of an SRO for NBFC-MFIs?", "expected_terms": ["1/3rd", "NBFC-MFIs", "members"]}
+{"question": "What obligations does an SRO owe to the Reserve Bank?", "expected_terms": ["Compliance Officer", "Annual Report", "violations"]}
+{"question": "What should an SRO have for grievance and dispute resolution?", "expected_terms": ["Grievance Redressal Mechanism", "Dispute Resolution Mechanism", "Nodal Officer"]}
+{"question": "What committee should NBFC Boards constitute for compensation oversight?", "expected_terms": ["Nomination and Remuneration Committee", "NRC"]}
+{"question": "How should KMP and senior management compensation align with risk?", "expected_terms": ["fixed", "variable", "risk"]}
+{"question": "What is variable pay for KMPs and senior management?", "expected_terms": ["share-linked", "cash", "variable pay"]}
+{"question": "What is deferred variable pay?", "expected_terms": ["deferred", "time horizon", "risks"]}
+{"question": "What are malus and clawback arrangements?", "expected_terms": ["malus", "clawback", "deferred remuneration"]}
+{"question": "Can guaranteed bonus be paid to KMPs and senior management?", "expected_terms": ["Guaranteed bonus", "may not be paid"]}
+{"question": "What disclosures should NBFC directors make to the Board?", "expected_terms": ["directorships", "interests", "relatives"]}
+{"question": "What duties does a director owe to an NBFC?", "expected_terms": ["good faith", "interests of the NBFC", "proper understanding"]}
+{"question": "What information should an NBFC provide to directors?", "expected_terms": ["Board procedures", "control systems", "statutory obligations"]}
+{"question": "What is required for overseas investment in financial service entities?", "expected_terms": ["financial sector regulator", "host jurisdiction"]}
+{"question": "What are the CRAR or leverage conditions after overseas investment?", "expected_terms": ["CRAR", "leverage", "regulatory prescriptions"]}
+{"question": "What limit applies to net NPAs for overseas investment eligibility?", "expected_terms": ["Net Non-Performing Assets", "5 percent"]}
+{"question": "What are the conditions for refinancing project loans?", "expected_terms": ["standard", "more than 50 percent", "repayment period"]}
+{"question": "When can project loan refinancing avoid being treated as restructuring?", "expected_terms": ["commercial operation", "cash flows", "standard"]}
+{"question": "What are the large exposure return reporting categories?", "expected_terms": ["10 Largest Exposures", "Large Exposures", "Tier 1 capital"]}
+{"question": "What are the key conditions for lending against gold jewellery?", "expected_terms": ["KYC", "assaying", "auction"]}
+{"question": "What does the document say about copies of loan agreements to borrowers?", "expected_terms": ["copy", "loan agreement", "borrowers"]}
+{"question": "What risks are associated with outsourcing financial services by NBFCs?", "expected_terms": ["Strategic Risk", "Operational Risk", "Legal Risk"]}
+{"question": "What activities are typically outsourced financial services?", "expected_terms": ["applications processing", "document processing", "marketing"]}
+{"question": "What should NBFC Boards ensure regarding CRILC credit information?", "expected_terms": ["policy", "credit information", "CRILC"]}
+{"question": "When are standard assets reclassified after restructuring?", "expected_terms": ["standard assets", "sub-standard assets", "restructuring"]}
+{"question": "When can restructured NPA accounts be upgraded?", "expected_terms": ["specified period", "principal", "interest"]}
+{"question": "What income recognition applies to standard restructured accounts?", "expected_terms": ["standard assets", "accrual basis"]}
+{"question": "What income recognition applies to non-performing restructured accounts?", "expected_terms": ["non-performing assets", "cash basis"]}
+{"question": "What written opinions are needed for bilateral netting recognition?", "expected_terms": ["Written and reasoned legal opinions", "legal challenge", "courts"]}
