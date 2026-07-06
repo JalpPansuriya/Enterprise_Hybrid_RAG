@@ -13,7 +13,7 @@ console = Console()
 def main() -> None:
     parser = argparse.ArgumentParser(description="Terminal chat client for the RAG API.")
     parser.add_argument("--url", default="http://127.0.0.1:8000/query", help="Query endpoint URL.")
-    parser.add_argument("--top-k", type=int, default=6, help="Number of final reranked sources to use.")
+    parser.add_argument("--top-k", type=int, default=5, help="Number of final reranked chunks to use.")
     args = parser.parse_args()
 
     console.print("[bold]Enterprise Hybrid RAG Chat[/bold]")

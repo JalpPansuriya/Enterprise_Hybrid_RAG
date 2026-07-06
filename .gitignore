@@ -19,3 +19,5 @@ storage/model_cache/*
 !storage/model_cache/.gitkeep
 eval/reports/*
 !eval/reports/.gitkeep
+
+*.log

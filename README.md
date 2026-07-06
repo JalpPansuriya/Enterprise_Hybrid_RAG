@@ -90,7 +90,7 @@ curl -X POST http://127.0.0.1:8000/query \
 4. Cross-encoder reranking.
 5. Sentence-level source extraction from the top reranked chunks.
 6. Gemini generation with claim-by-claim citation instructions.
-7. LLM citation verification against the exact cited source sentence.
+7. Batched LLM citation verification against the exact cited source sentence.
 
 Generation and verification require `GEMINI_API_KEY` in `.env`, or `GOOGLE_API_KEY` in the shell environment. The default Gemini model is `gemini-3.5-flash`; override `GEMINI_MODEL` if your account uses a different supported model.
 
@@ -103,6 +103,8 @@ python -m cli.chat
 ```
 
 The CLI sends each question to the FastAPI `/query` endpoint and prints the answer, sources, verification status, and latency.
+
+Obvious small-talk inputs such as `hello`, `hi`, and `thanks` are handled locally by the API without running retrieval, reranking, generation, or verification.
 
 ## Evaluation
 
@@ -151,7 +153,9 @@ Implemented:
 - Cross-encoder reranking
 - Sentence-level citation sources
 - Gemini answer generation
-- Citation parsing and verification
+- One-citation-per-claim prompting
+- Batched citation parsing and verification
+- Small-talk query routing
 - FastAPI `/query` pipeline
 - CLI chat client
 - Evaluation harness

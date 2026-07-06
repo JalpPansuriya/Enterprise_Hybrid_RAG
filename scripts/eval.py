@@ -32,6 +32,52 @@ def main() -> None:
     print(f"Wrote Markdown report: {md_path}")
 
 
+async def eval_single_question(
+    sem: asyncio.Semaphore,
+    pipeline: RagPipeline,
+    dense: DenseRetriever,
+    judge: GeminiTextClient | None,
+    row_number: int,
+    total: int,
+    item: dict[str, Any],
+) -> dict[str, Any]:
+    question = item["question"]
+    expected_terms = item.get("expected_terms", [])
+    async with sem:
+        print(f"[{row_number}/{total}] Starting: {question}", flush=True)
+        dense_start = time.perf_counter()
+        dense_results = await asyncio.to_thread(dense.retrieve, question, top_k=8)
+        dense_latency = _elapsed_ms(dense_start)
+        dense_context = "\n".join(chunk.text for chunk in dense_results)
+
+        hybrid_payload: dict[str, Any]
+        hybrid_start = time.perf_counter()
+        try:
+            response = await pipeline.answer(question, top_k=5)
+            hybrid_payload = response.model_dump()
+        except Exception as exc:
+            hybrid_payload = {"error": str(exc), "answer": "", "verification": None, "latency_ms": {}}
+        hybrid_latency = _elapsed_ms(hybrid_start)
+        judge_scores = (
+            await asyncio.to_thread(_judge_answer, judge, question, expected_terms, hybrid_payload)
+            if judge
+            else None
+        )
+
+        print(f"[{row_number}/{total}] Finished: {question}", flush=True)
+        return {
+            "question": question,
+            "expected_terms": expected_terms,
+            "dense_term_coverage": _term_coverage(dense_context, expected_terms),
+            "hybrid_answer_term_coverage": _term_coverage(hybrid_payload.get("answer", ""), expected_terms),
+            "llm_judge": judge_scores,
+            "dense_latency_ms": dense_latency,
+            "hybrid_latency_ms": hybrid_latency,
+            "hybrid_integrity_score": _integrity_score(hybrid_payload),
+            "hybrid_error": hybrid_payload.get("error"),
+        }
+
+
 async def run_eval(questions_path: Path, limit: int = 0) -> dict[str, Any]:
     questions = _load_questions(questions_path)
     if limit:
@@ -46,41 +92,17 @@ async def run_eval(questions_path: Path, limit: int = 0) -> dict[str, Any]:
     pipeline = RagPipeline(settings)
     judge = GeminiTextClient(settings.llm_api_key, settings.gemini_model) if settings.llm_api_key else None
 
-    rows = []
+    # Warm up models to avoid race conditions during concurrent loading
+    _ = dense.model
+    _ = pipeline.dense.model
+    _ = pipeline.reranker.model
+
+    sem = asyncio.Semaphore(5)
+    tasks = []
     for row_number, item in enumerate(questions, start=1):
-        question = item["question"]
-        expected_terms = item.get("expected_terms", [])
-        print(f"[{row_number}/{len(questions)}] Evaluating: {question}", flush=True)
+        tasks.append(eval_single_question(sem, pipeline, dense, judge, row_number, len(questions), item))
 
-        dense_start = time.perf_counter()
-        dense_results = dense.retrieve(question, top_k=8)
-        dense_latency = _elapsed_ms(dense_start)
-        dense_context = "\n".join(chunk.text for chunk in dense_results)
-
-        hybrid_payload: dict[str, Any]
-        hybrid_start = time.perf_counter()
-        try:
-            response = await pipeline.answer(question, top_k=5)
-            hybrid_payload = response.model_dump()
-        except Exception as exc:
-            hybrid_payload = {"error": str(exc), "answer": "", "verification": None, "latency_ms": {}}
-        hybrid_latency = _elapsed_ms(hybrid_start)
-        judge_scores = _judge_answer(judge, question, expected_terms, hybrid_payload) if judge else None
-
-        rows.append(
-            {
-                "question": question,
-                "expected_terms": expected_terms,
-                "dense_term_coverage": _term_coverage(dense_context, expected_terms),
-                "hybrid_answer_term_coverage": _term_coverage(hybrid_payload.get("answer", ""), expected_terms),
-                "llm_judge": judge_scores,
-                "dense_latency_ms": dense_latency,
-                "hybrid_latency_ms": hybrid_latency,
-                "hybrid_integrity_score": _integrity_score(hybrid_payload),
-                "hybrid_error": hybrid_payload.get("error"),
-            }
-        )
-        print(f"[{row_number}/{len(questions)}] Done", flush=True)
+    rows = await asyncio.gather(*tasks)
 
     return {
         "question_count": len(rows),

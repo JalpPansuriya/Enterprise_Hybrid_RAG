@@ -10,6 +10,7 @@ from app.generation.gemini_client import GeminiTextClient
 from app.generation.prompts import build_answer_prompt
 from app.generation.source_sentences import build_source_sentences
 from app.generation.verifier import CitationVerifier
+from app.query_router import route_query
 from app.retrieval.dense import DenseRetriever
 from app.retrieval.fusion import reciprocal_rank_fusion
 from app.retrieval.reranker import CrossEncoderReranker
@@ -19,6 +20,8 @@ from app.schemas import Citation, QueryResponse, SourceSentence
 
 MAX_GENERATION_CHUNKS = 5
 MAX_SOURCE_SENTENCES = 30
+SOURCE_MARKER_RE = re.compile(r"\[((?:S\d+\s*,?\s*)+)\]")
+SOURCE_ID_RE = re.compile(r"S\d+")
 
 
 @dataclass
@@ -39,11 +42,22 @@ class RagPipeline:
     async def answer(self, question: str, top_k: int = MAX_GENERATION_CHUNKS) -> QueryResponse:
         if not question.strip():
             raise ValueError("Question must not be empty.")
+        total_start = time.perf_counter()
+        routed = route_query(question)
+        if routed is not None:
+            return QueryResponse(
+                answer=routed.answer,
+                citations=[],
+                verification=None,
+                latency_ms={
+                    "routed_small_talk": 1.0,
+                    "total": _elapsed_ms(total_start),
+                },
+            )
         if not self.settings.llm_api_key:
             raise ValueError("GEMINI_API_KEY or GOOGLE_API_KEY is required for generation and citation verification.")
 
         timings: dict[str, float] = {}
-        total_start = time.perf_counter()
 
         retrieval_start = time.perf_counter()
         dense_task = asyncio.to_thread(self.dense.retrieve, question, 20)
@@ -97,7 +111,9 @@ class RagPipeline:
 
 
 def _citations_from_sources(sources: list[SourceSentence], answer: str) -> list[Citation]:
-    cited_ids = set(re.findall(r"\[(S\d+)\]", answer))
+    cited_ids = set()
+    for citation_block in SOURCE_MARKER_RE.findall(answer):
+        cited_ids.update(SOURCE_ID_RE.findall(citation_block))
     citations: list[Citation] = []
     for source in sources:
         if source.source_id not in cited_ids:

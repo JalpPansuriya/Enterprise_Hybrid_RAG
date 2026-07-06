@@ -1,3 +1,5 @@
+from typing import Any
+
 from app.schemas import SourceSentence
 
 
@@ -18,9 +20,13 @@ Rules:
 - If the sources do not support an answer, say: "I don't know based on the provided RBI/NBFC documents."
 - Every individual factual claim must have its own citation marker immediately after that claim.
 - Cite at sentence-source granularity using markers like [S1] or [S2].
+- Use exactly one citation marker per factual claim.
+- Choose the single best-matching source sentence for each claim.
+- Do not stack multiple citation markers on one claim, such as [S1][S2].
 - Do not cite a source unless that exact source sentence directly supports the claim.
 - Do not combine multiple factual claims under one citation.
-- If one answer sentence contains multiple facts from different sources, cite each fact separately or split it into separate sentences.
+- If one answer sentence contains multiple facts from different sources, split it into separate sentences.
+- Never write comma-separated citations such as [S1, S2].
 - Keep the answer concise and direct.
 - Do not invent page numbers, section names, obligations, definitions, thresholds, or dates.
 
@@ -31,6 +37,7 @@ Correct citation format examples:
 Bad citation format examples:
 - NBFCs have several categories and capital rules [S1].
 - NBFCs are classified into four layers and the Top Layer is expected to remain empty [S1].
+- Gold can be auctioned after notice and reserve price requirements are met [S1, S2].
 
 Question:
 {question}
@@ -54,6 +61,37 @@ Claim:
 
 Source text:
 {source_text}
+"""
+
+
+def build_batch_verification_prompt(items: list[dict[str, Any]]) -> str:
+    item_blocks = []
+    for item in items:
+        item_blocks.append(
+            f"Index: {item['index']}\n"
+            f"Claim: {item['claim']}\n"
+            f"Source ID: {item['source_id']}\n"
+            f"Source sentence: {item['source_text']}"
+        )
+
+    return f"""Decide whether each source sentence supports its paired claim.
+
+Return exactly one JSON object with this shape:
+{{
+  "results": [
+    {{"index": 1, "supported": true, "reason": "short reason"}}
+  ]
+}}
+
+Rules:
+- Return one result for every provided item.
+- Use the same index values provided below.
+- Mark supported as false if the source sentence is unrelated, contradicts the claim, or is insufficient by itself.
+- Judge each item independently.
+- Keep each reason under 40 words.
+
+Items:
+{chr(10).join(item_blocks)}
 """
 
 
